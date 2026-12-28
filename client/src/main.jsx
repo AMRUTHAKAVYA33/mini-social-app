@@ -127,12 +127,12 @@ function Post({post, user, onUpdate}) {
     <div className="post-actions">
       <button className={liked ? 'liked' : ''} aria-pressed={liked} disabled={busy}
         onClick={() => update('like')}>♥ {post.likes.length}</button>
-      <span>{post.comments.length} comments</span>
+      <span>{post.comments.length} {post.comments.length === 1 ? 'comment' : 'comments'}</span>
     </div>
     {post.comments.map(c => <div className="comment" key={c._id}><b>{c.name}</b><span>{c.text}</span></div>)}
     <form className="comment-form" onSubmit={e => { e.preventDefault(); update('comments') }}>
       <input value={text} disabled={busy} maxLength={2000} onChange={e => setText(e.target.value)} placeholder="Write a comment…"/>
-      <button disabled={busy}>Send</button>
+      <button disabled={busy || !text.trim()}>Send</button>
     </form>
   </article>
 }
